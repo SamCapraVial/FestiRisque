@@ -1,0 +1,15 @@
+{
+  "icons": {
+    "sourceFile": "resources/icon-android.svg",
+    "foreground": {
+      "sourceFile": "resources/icon-android.svg"
+    },
+    "background": {
+      "color": "#673ab7"
+    }
+  },
+  "splashScreens": {
+    "sourceFile": "resources/icon-android.svg",
+    "backgroundColor": "#673ab7"
+  }
+} 

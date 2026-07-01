@@ -1,0 +1,47 @@
+{
+  "name": "frontend",
+  "private": true,
+  "version": "2.3.100",
+  "scripts": {
+    "serve": "vite",
+    "dev": "vite",
+    "build": "vite build",
+    "build:update": "node scripts/update-version.js",
+    "build:prod": "vite build --mode production",
+    "build:force-update": "npm run build && echo 'Build terminé avec cache-busting automatique'",
+    "preview": "vite preview",
+    "start": "node server.js",
+    "dev:server": "nodemon server.js",
+    "update-icon": "node update-icon.js --auto",
+    "generate-icons": "node scripts/generate-icons.js",
+    "test-update": "node scripts/test-update-notification.js test",
+    "restore-version": "node scripts/test-update-notification.js restore",
+    "clear-version": "node scripts/test-update-notification.js clear",
+    "test-update-toast": "node scripts/test-update-toast.js",
+    "test-pwa-update": "node scripts/test-pwa-update.js",
+    "deploy:netlify": "npm run build && npx netlify-cli deploy --prod --dir=dist",
+    "deploy:vercel": "npm run build && npx vercel --prod"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.1",
+    "@capacitor/cli": "^6.2.1",
+    "@capacitor/core": "^7.2.0",
+    "@capacitor/ios": "^7.2.0",
+    "chart.js": "^4.5.0",
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "jspdf": "^3.0.1",
+    "vue": "^3.5.13",
+    "vue-gtag": "^3.5.0",
+    "vue-router": "^4.5.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@vitejs/plugin-vue": "^5.2.1",
+    "nodemon": "^3.0.1",
+    "vite": "^6.1.0",
+    "vite-plugin-pwa": "^1.0.0",
+    "vite-plugin-static-copy": "^3.1.0",
+    "workbox-window": "^7.3.0"
+  }
+}

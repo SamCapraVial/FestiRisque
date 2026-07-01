@@ -1,0 +1,92 @@
+{
+  "name": "FestiRisque",
+  "short_name": "FestiRisque",
+  "description": "Application de réduction des risques pour une consommation à moindre risque",
+  "start_url": "/",
+  "scope": "/",
+  "id": "festirisque-pwa",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "background_color": "#1E1E2E",
+  "theme_color": "#5D69E3",
+  "orientation": "portrait-primary",
+  "lang": "fr",
+  "dir": "ltr",
+  "categories": [
+    "health",
+    "education",
+    "medical"
+  ],
+  "prefer_related_applications": false,
+  "permissions": [
+    "notifications",
+    "push"
+  ],
+  "features": [
+    "push",
+    "notifications"
+  ],
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "type": "image/x-icon",
+      "sizes": "48x48"
+    },
+    {
+      "src": "/icon-192x192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-192x192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icon-512x512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512x512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/favicon.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Mode Soirée",
+      "short_name": "Soirée",
+      "description": "Activer le mode soirée avec notifications",
+      "url": "/?shortcut=party",
+      "icons": [
+        {
+          "src": "/icon-192x192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/screenshot-1.jpg",
+      "sizes": "1080x2340",
+      "type": "image/jpeg",
+      "form_factor": "narrow"
+    }
+  ],
+  "version": "2.3.100"
+}

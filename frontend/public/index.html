@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>FestiRisque - Réduction des risques</title>
+    <meta name="description" content="Application d'information pour une consommation à moindre risque">
+    
+    <!-- Favicons et icônes -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192x192.png">
+    <link rel="apple-touch-icon" sizes="192x192" href="/icon-192x192.png">
+    <link rel="apple-touch-icon" sizes="512x512" href="/icon-512x512.png">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.webmanifest">
+    
+    <!-- iOS Safari PWA -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="FestiRisque">
+    
+    <!-- Android PWA -->
+    <meta name="theme-color" content="#5D69E3">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-status-bar-style" content="default">
+    <meta name="mobile-web-app-title" content="FestiRisque">
+    
+    <!-- PWA Display -->
+    <meta name="display-mode" content="standalone">
+    
+    <!-- Chrome Android -->
+    <meta name="application-name" content="FestiRisque">
+    <meta name="msapplication-TileColor" content="#5D69E3">
+    <meta name="msapplication-TileImage" content="/icon-192x192.png">
+    
+    <!-- Force Android PWA -->
+    <meta name="format-detection" content="telephone=no">
+    
+    <!-- Android Chrome -->
+    <link rel="shortcut icon" sizes="192x192" href="/icon-192x192.png">
+    <link rel="shortcut icon" sizes="512x512" href="/icon-512x512.png">
+    
+    <!-- FORCE PWA ANDROID -->
+    <script>
+      // Détection mode PWA Android
+      const isAndroid = /Android/i.test(navigator.userAgent);
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || 
+                          window.navigator.standalone === true ||
+                          document.referrer.includes('android-app://');
+      
+      console.log('📱 Android:', isAndroid, 'Standalone:', isStandalone);
+      
+      if (isAndroid) {
+        // Forcer les métadonnées PWA
+        document.documentElement.setAttribute('data-pwa', 'true');
+        
+        // S'assurer que l'app se lance en standalone
+        if (!isStandalone) {
+          console.log('⚠️ Android non-standalone détecté');
+          
+          // Ajouter une classe pour le styling
+          document.documentElement.classList.add('android-browser');
+          
+          // Événement pour détecter l'installation
+          window.addEventListener('beforeinstallprompt', (e) => {
+            console.log('📱 Prompt installation PWA Android disponible');
+            e.preventDefault();
+            window.deferredPrompt = e;
+          });
+        } else {
+          console.log('✅ Android PWA mode standalone détecté');
+          document.documentElement.classList.add('android-pwa');
+        }
+      }
+    </script>
+    
+    <!-- PROTECTION CONTRE L'ÉCRAN BLANC - NIVEAU CRITIQUE -->
+    <script>
+      console.log('🚨 PROTECTION ÉCRAN BLANC ACTIVÉE');
+      
+      // **DÉTECTION MOBILE CRITIQUE**
+      const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+      const isIOSMobile = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+      const isAndroidMobile = /Android/i.test(navigator.userAgent);
+      
+      console.log('📱 Mobile détecté:', isMobile, 'iOS:', isIOSMobile, 'Android:', isAndroidMobile);
+      
+      // **NOUVELLE STRATÉGIE : RECHARGEMENT IMMÉDIAT SUR RETOUR**
+      if (isMobile) {
+        console.log('📱 STRATÉGIE RECHARGEMENT IMMÉDIAT MOBILE ACTIVÉE');
+        
+        // Vérifier si c'est un retour à l'app
+        const lastVisit = sessionStorage.getItem('mobile_last_visit');
+        const currentTime = Date.now();
+        
+        if (lastVisit) {
+          const timeSinceLastVisit = currentTime - parseInt(lastVisit);
+          console.log('⏰ Temps depuis dernière visite:', timeSinceLastVisit, 'ms');
+          
+          // Si plus de 3 secondes depuis la dernière visite = on revient à l'app
+          if (timeSinceLastVisit > 3000) {
+            console.log('🔄 RETOUR À L\'APP DÉTECTÉ - RECHARGEMENT FORCE IMMÉDIAT');
+            
+            // Nettoyer complètement
+            try {
+              localStorage.clear();
+              sessionStorage.clear();
+            } catch (e) {}
+            
+            // Marquer qu'on recharge pour éviter la boucle
+            sessionStorage.setItem('mobile_force_reload', currentTime.toString());
+            
+            // RECHARGEMENT IMMÉDIAT SANS ATTENDRE
+            window.location.reload(true);
+            return; // Arrêter l'exécution du reste
+          }
+        }
+        
+        // Marquer cette visite
+        sessionStorage.setItem('mobile_last_visit', currentTime.toString());
+        
+        // Événement de sortie d'app pour marquer qu'on quitte
+        window.addEventListener('pagehide', function() {
+          console.log('📱 App mobile quittée');
+          sessionStorage.setItem('mobile_app_left', Date.now().toString());
+        });
+        
+        // Événement de retour d'app
+        window.addEventListener('pageshow', function(event) {
+          console.log('📱 App mobile revenue, persisted:', event.persisted);
+          
+          const appLeft = sessionStorage.getItem('mobile_app_left');
+          if (appLeft && event.persisted) {
+            console.log('🔄 RETOUR DEPUIS CACHE DÉTECTÉ - RECHARGEMENT FORCE');
+            
+            // Nettoyer et recharger immédiatement
+            try {
+              localStorage.clear();
+              sessionStorage.clear();
+            } catch (e) {}
+            
+            sessionStorage.setItem('mobile_cache_reload', Date.now().toString());
+            window.location.reload(true);
+            return;
+          }
+        });
+        
+        // Surveillance visibility pour détecter les retours
+        document.addEventListener('visibilitychange', function() {
+          if (document.visibilityState === 'visible') {
+            const wasHidden = sessionStorage.getItem('mobile_was_hidden');
+            if (wasHidden) {
+              const hiddenTime = parseInt(wasHidden);
+              const timeHidden = Date.now() - hiddenTime;
+              
+              console.log('👁️ App redevient visible après', timeHidden, 'ms');
+              
+              // Si caché plus de 5 secondes = probable retour d'app
+              if (timeHidden > 5000) {
+                console.log('🔄 RETOUR APRÈS CACHE LONG - RECHARGEMENT PRÉVENTIF');
+                
+                // Nettoyer et recharger
+                try {
+                  localStorage.clear();
+                  sessionStorage.clear();
+                } catch (e) {}
+                
+                sessionStorage.setItem('mobile_visibility_reload', Date.now().toString());
+                window.location.reload(true);
+                return;
+              }
+            }
+            sessionStorage.removeItem('mobile_was_hidden');
+          } else if (document.visibilityState === 'hidden') {
+            console.log('📱 App cachée');
+            sessionStorage.setItem('mobile_was_hidden', Date.now().toString());
+          }
+        });
+      }
+      
+      // **DÉSACTIVATION CRITIQUE SUR MOBILE**
+      if (isMobile) {
+        console.log('📱 MOBILE DÉTECTÉ - ACTIVATION NOTIFICATIONS SAFE');
+        
+        // Garder le Service Worker pour les notifications, désactiver seulement les features PWA
+        window.DISABLE_PWA_FEATURES = true;
+        window.MOBILE_SAFE_MODE = true;
+        
+        // Nettoyage préventif mobile (GARDER partyMode pour la persistance !)
+        try {
+          const keysToClean = ['festirisque_party_state', 'party_notifications'];
+          keysToClean.forEach(key => {
+            try {
+              localStorage.removeItem(key);
+            } catch (e) {}
+          });
+          console.log('🧹 Nettoyage mobile préventif (partyMode préservé)');
+        } catch (e) {
+          console.warn('⚠️ Nettoyage mobile ignoré');
+        }
+      }
+      
+      // 1. NETTOYAGE PRÉVENTIF IMMÉDIAT au chargement de la page
+      (function() {
+        try {
+          console.log('🧹 Nettoyage préventif immédiat...');
+          
+          if (!isMobile) {
+            // Sur desktop, nettoyage sélectif (GARDER partyMode pour la persistance !)
+            const keysToClean = ['festirisque_party_state', 'party_notifications', 'notification_strategy', 'lastSeenVersion', 'manifestVersion'];
+            keysToClean.forEach(key => {
+              try {
+                localStorage.removeItem(key);
+              } catch (e) {
+                console.warn('⚠️ Impossible de nettoyer', key);
+              }
+            });
+            
+            // Nettoyer sessionStorage complètement
+            try {
+              sessionStorage.clear();
+            } catch (e) {
+              console.warn('⚠️ Impossible de nettoyer sessionStorage');
+            }
+          }
+          
+          console.log('✅ Nettoyage préventif terminé');
+        } catch (error) {
+          console.error('❌ Erreur nettoyage préventif:', error);
+        }
+      })();
+      
+      // 2. GARDER SERVICE WORKER POUR NOTIFICATIONS
+      // window.DISABLE_SERVICE_WORKER = true; // ❌ SUPPRIMÉ - On garde le SW pour les notifications !
+      
+      // **DÉTECTION ULTRA-RAPIDE D'ÉCRAN BLANC - SEULEMENT SI PAS DE RECHARGEMENT FORCE**
+      const isForceReload = sessionStorage.getItem('mobile_force_reload') || 
+                           sessionStorage.getItem('mobile_cache_reload') || 
+                           sessionStorage.getItem('mobile_visibility_reload');
+      
+      if (!isForceReload) {
+        let blankScreenDetected = false;
+        
+        // 3. PROTECTION TIMEOUT MOBILE-SPECIFIC
+        const timeoutDuration = isMobile ? 1500 : 5000; // Encore plus court sur mobile
+        let appLoadTimeout = setTimeout(() => {
+          const appElement = document.getElementById('app');
+          const hasContent = appElement && appElement.innerHTML && appElement.innerHTML.trim() !== '';
+          const hasVueApp = document.querySelector('.app-container') !== null;
+          
+          if (!hasContent || !hasVueApp) {
+            console.error('🚨 ÉCRAN BLANC DÉTECTÉ - RECHARGEMENT IMMÉDIAT');
+            blankScreenDetected = true;
+            
+            if (isMobile) {
+              console.log('📱 RECHARGEMENT MOBILE IMMÉDIAT...');
+              
+              // Nettoyer tout
+              try {
+                localStorage.clear();
+                sessionStorage.clear();
+              } catch (e) {}
+              
+              // Marquer le rechargement d'urgence
+              sessionStorage.setItem('mobile_emergency_reload', Date.now().toString());
+              
+              // Rechargement immédiat
+              window.location.reload(true);
+              return;
+            }
+          } else {
+            console.log('✅ Application chargée correctement');
+            clearTimeout(appLoadTimeout);
+          }
+        }, timeoutDuration);
+        
+        // **SURVEILLANCE CONTINUE SUR MOBILE**
+        if (isMobile) {
+          // Vérifier toutes les 500ms si l'app est toujours là
+          let checkInterval = setInterval(() => {
+            if (blankScreenDetected) {
+              clearInterval(checkInterval);
+              return;
+            }
+            
+            const appElement = document.getElementById('app');
+            const hasContent = appElement && appElement.innerHTML && appElement.innerHTML.trim() !== '';
+            const hasVueApp = document.querySelector('.app-container') !== null;
+            
+            if (!hasContent || !hasVueApp) {
+              console.error('🚨 PERTE D\'APP DÉTECTÉE - RECHARGEMENT IMMÉDIAT');
+              blankScreenDetected = true;
+              clearInterval(checkInterval);
+              
+              // Nettoyer et recharger immédiatement
+              try {
+                localStorage.clear();
+                sessionStorage.clear();
+              } catch (e) {}
+              
+              sessionStorage.setItem('mobile_loss_reload', Date.now().toString());
+              window.location.reload(true);
+            }
+          }, 500); // Vérifier toutes les 500ms
+          
+          // Arrêter la surveillance après 15 secondes si tout va bien
+          setTimeout(() => {
+            clearInterval(checkInterval);
+            console.log('✅ Surveillance mobile terminée');
+          }, 15000);
+        }
+      } else {
+        console.log('🔄 Rechargement forcé en cours, surveillance désactivée');
+        // Nettoyer les marqueurs de rechargement après 10 secondes
+        setTimeout(() => {
+          try {
+            sessionStorage.removeItem('mobile_force_reload');
+            sessionStorage.removeItem('mobile_cache_reload');
+            sessionStorage.removeItem('mobile_visibility_reload');
+            sessionStorage.removeItem('mobile_emergency_reload');
+            sessionStorage.removeItem('mobile_loss_reload');
+          } catch (e) {}
+        }, 10000);
+      }
+      
+      // 4. DÉTECTION D'ERREURS CRITIQUES MOBILE
+      window.addEventListener('error', function(event) {
+        console.error('❌ Erreur mobile détectée:', event.error);
+        
+        if (isMobile && event.error && (
+          event.error.message.includes('Loading') ||
+          event.error.message.includes('Failed to fetch') ||
+          event.error.message.includes('chunk') ||
+          event.error.message.includes('Unexpected token') ||
+          event.error.message.includes('SyntaxError')
+        )) {
+          console.log('🚨 ERREUR CRITIQUE MOBILE - RECHARGEMENT IMMÉDIAT');
+          
+          // Nettoyer tout et recharger immédiatement
+          try {
+            localStorage.clear();
+            sessionStorage.clear();
+          } catch (e) {}
+          
+          sessionStorage.setItem('mobile_error_reload', Date.now().toString());
+          window.location.reload(true);
+        }
+      });
+      
+      console.log('✅ Protection mobile rechargement immédiat installée');
+    </script>
+    
+    <!-- DÉSACTIVATION DU SWIPE BACK DU NAVIGATEUR -->
+    <script>
+      console.log('🚫 Désactivation du swipe back...');
+      
+      // Désactiver le geste de retour du navigateur
+      let startX = 0;
+      let isScrolling = false;
+      
+      // Empêcher le swipe back sur le document entier
+      document.addEventListener('touchstart', function(e) {
+        startX = e.touches[0].clientX;
+        isScrolling = false;
+      }, { passive: false });
+      
+      document.addEventListener('touchmove', function(e) {
+        if (isScrolling) return;
+        
+        const currentX = e.touches[0].clientX;
+        const diffX = currentX - startX;
+        
+        // Si on swipe vers la droite depuis le bord gauche
+        if (startX < 50 && diffX > 50) {
+          console.log('🚫 Tentative de swipe back bloquée');
+          window.preventSwipeNavigation = true;
+          e.preventDefault();
+          e.stopPropagation();
+          return false;
+        }
+        
+        // Détecter si c'est un scroll vertical
+        const diffY = Math.abs(e.touches[0].clientY - e.touches[0].clientY);
+        if (Math.abs(diffX) < Math.abs(diffY)) {
+          isScrolling = true;
+        }
+      }, { passive: false });
+      
+      // Empêcher aussi avec la souris (pour les tests sur desktop)
+      let mouseStartX = 0;
+      
+      document.addEventListener('mousedown', function(e) {
+        mouseStartX = e.clientX;
+      });
+      
+      document.addEventListener('mousemove', function(e) {
+        if (e.buttons !== 1) return; // Seulement si bouton gauche pressé
+        
+        const diffX = e.clientX - mouseStartX;
+        
+        // Si on drag vers la droite depuis le bord gauche
+        if (mouseStartX < 50 && diffX > 100) {
+          console.log('🚫 Tentative de drag back bloquée');
+          e.preventDefault();
+          e.stopPropagation();
+          return false;
+        }
+      });
+      
+      // Empêcher les gestes de navigation du navigateur
+      document.addEventListener('gesturestart', function(e) {
+        e.preventDefault();
+      });
+      
+      document.addEventListener('gesturechange', function(e) {
+        e.preventDefault();
+      });
+      
+      document.addEventListener('gestureend', function(e) {
+        e.preventDefault();
+      });
+      
+      // Empêcher le zoom pinch aussi
+      document.addEventListener('touchmove', function(e) {
+        if (e.touches.length > 1) {
+          e.preventDefault();
+        }
+      }, { passive: false });
+      
+      // Empêcher la navigation par les boutons du navigateur
+      let canNavigate = true;
+      
+      window.addEventListener('popstate', function(e) {
+        if (!canNavigate) {
+          console.log('🚫 Navigation par bouton navigateur bloquée');
+          history.pushState(null, null, window.location.pathname);
+          e.preventDefault();
+          return false;
+        }
+      });
+      
+      // Fonction pour temporairement bloquer la navigation
+      window.blockNavigation = function(duration = 500) {
+        canNavigate = false;
+        setTimeout(() => {
+          canNavigate = true;
+        }, duration);
+      };
+      
+      console.log('✅ Swipe back et navigation navigateur désactivés');
+    </script>
+</head>
+<body>
+    <div id="app">
+      <!-- Indicateur de chargement pour éviter l'écran blanc -->
+      <div id="loading-indicator" style="
+        position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+        background: linear-gradient(135deg, #1E1E2E, #262636);
+        color: white; font-family: Arial, sans-serif;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        z-index: 999999;
+      ">
+        <div style="text-align: center;">
+          <div style="
+            width: 50px; height: 50px; border: 3px solid #5562EC;
+            border-top: 3px solid transparent; border-radius: 50%;
+            animation: spin 1s linear infinite; margin: 0 auto 20px;
+          "></div>
+          <h2 style="color: #5562EC; margin-bottom: 10px;">FestiRisque</h2>
+          <p style="opacity: 0.8;">Chargement en cours...</p>
+        </div>
+      </div>
+      
+      <style>
+        @keyframes spin {
+          0% { transform: rotate(0deg); }
+          100% { transform: rotate(360deg); }
+        }
+      </style>
+      
+      <script>
+        // Supprimer l'indicateur de chargement une fois que Vue est chargé
+        document.addEventListener('DOMContentLoaded', function() {
+          setTimeout(() => {
+            const loader = document.getElementById('loading-indicator');
+            if (loader && document.querySelector('.app-container')) {
+              loader.remove();
+              clearTimeout(appLoadTimeout);
+              console.log('✅ Application Vue chargée - Indicateur supprimé');
+            }
+          }, 1000);
+        });
+      </script>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html> 

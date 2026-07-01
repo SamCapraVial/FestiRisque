@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">FestiRisque</string>
+    <string name="title_activity_main">FestiRisque</string>
+    <string name="package_name">com.rdr.teufapp</string>
+    <string name="custom_url_scheme">com.rdr.teufapp</string>
+</resources>

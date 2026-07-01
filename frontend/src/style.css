@@ -1,0 +1,195 @@
+:root {
+  --primary-color: #5D69E3;
+  --secondary-color: #7D9CFF;
+  --accent-color: #FF6B6B;
+  --dark-bg: #121418;
+  --card-bg: #1E2126;
+  --light-text: #FFFFFF;
+  --dim-text: #B4B7C5;
+  --border-radius: 12px;
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+  
+  font-family: 'Inter', sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  
+  color-scheme: dark;
+  color: var(--light-text);
+  background-color: var(--dark-bg);
+  
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background-color: var(--dark-bg);
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+  /* DÉSACTIVER LE SWIPE BACK DU NAVIGATEUR */
+  overscroll-behavior-x: none !important;
+  overscroll-behavior: none !important;
+  touch-action: pan-y !important;
+}
+
+h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+p {
+  margin: 0.5rem 0;
+}
+
+a {
+  font-weight: 500;
+  color: var(--primary-color);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+a:hover {
+  color: var(--secondary-color);
+}
+
+button {
+  font-family: inherit;
+  background-color: var(--primary-color);
+  color: var(--light-text);
+  border: none;
+  border-radius: 30px;
+  padding: 0.6rem 1.2rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+button:hover {
+  background-color: var(--secondary-color);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+input, select, textarea {
+  font-family: inherit;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--light-text);
+  border-radius: var(--border-radius);
+  padding: 0.8rem 1rem;
+  font-size: 0.9rem;
+  width: 100%;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 2px rgba(93, 105, 227, 0.25);
+}
+
+input::placeholder, select::placeholder, textarea::placeholder {
+  color: var(--dim-text);
+}
+
+.card {
+  background-color: var(--card-bg);
+  border-radius: var(--border-radius);
+  padding: 1rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+@media (prefers-reduced-motion) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* PROTECTION CONTRE LE SWIPE BACK DU NAVIGATEUR */
+html {
+  overscroll-behavior-x: none !important;
+  overscroll-behavior: none !important;
+  touch-action: pan-y !important;
+}
+
+* {
+  overscroll-behavior-x: none !important;
+  -webkit-touch-callout: none;
+}
+
+/* Empêcher le zoom par pinch */
+#app {
+  touch-action: pan-x pan-y !important;
+  overscroll-behavior: none !important;
+}
+
+/* Mode PWA spécifique - renforcer la protection */
+@media (display-mode: standalone) {
+  html, body {
+    overscroll-behavior: none !important;
+    overscroll-behavior-x: none !important;
+    touch-action: manipulation !important;
+  }
+  
+  #app {
+    overscroll-behavior: none !important;
+    touch-action: pan-y !important;
+  }
+}
+
+/* Protection spéciale pour les appareils tactiles */
+@media (hover: none) and (pointer: coarse) {
+  html, body, #app {
+    overscroll-behavior-x: none !important;
+    overscroll-behavior: none !important;
+    touch-action: pan-y !important;
+  }
+}

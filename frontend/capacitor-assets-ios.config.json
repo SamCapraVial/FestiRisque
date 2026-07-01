@@ -1,0 +1,15 @@
+{
+  "icons": {
+    "sourceFile": "resources/icon-ios.svg",
+    "foreground": {
+      "sourceFile": "resources/icon-ios.svg"
+    },
+    "background": {
+      "color": "#673ab7"
+    }
+  },
+  "splashScreens": {
+    "sourceFile": "resources/icon-ios.svg",
+    "backgroundColor": "#673ab7"
+  }
+} 
